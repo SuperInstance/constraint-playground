@@ -1,0 +1,24 @@
+[package]
+name = "constraint-playground"
+version = "0.1.0"
+edition = "2021"
+description = "Constraint Satisfaction Problem playground — solve CSPs and generate GDSII layout"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/SuperInstance/constraint-playground"
+keywords = ["constraint", "csp", "solver", "gdsii", "eda"]
+categories = ["science", "embedded"]
+
+[dependencies]
+guard2mask = { git = "https://github.com/SuperInstance/guard2mask.git" }
+
+[[example]]
+name = "simple"
+path = "examples/simple.rs"
+
+[[example]]
+name = "intermediate"
+path = "examples/intermediate.rs"
+
+[[example]]
+name = "throttle_controller"
+path = "examples/throttle_controller.rs"

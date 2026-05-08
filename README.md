@@ -1,0 +1,43 @@
+# Constraint Playground
+
+> Constraints → silicon in 5 minutes. Clone, edit, compile.
+
+A hands-on playground for **Constraint Satisfaction Problems (CSP)** — define variables, set constraints, solve with backtracking search, and generate **GDSII layout** from the result.
+
+Powered by the [guard2mask](https://github.com/SuperInstance/guard2mask) CSP solver.
+
+## Quick Start
+
+```bash
+git clone https://github.com/SuperInstance/constraint-playground
+cd constraint-playground
+make solve    # Solves the constraint satisfaction problem
+make gdsii    # Generates GDSII layout from solved assignment
+make view     # (future) Opens the GDSII in a viewer
+```
+
+## Examples
+
+| File | Description |
+|------|-------------|
+| `examples/simple.rs` | Two variables with an implication — the simplest CSP |
+| `examples/intermediate.rs` | Three variables with multiple constraints |
+| `examples/throttle_controller.rs` | Boat throttle controller with 3 variables and realistic constraints |
+
+## How It Works
+
+1. **Define variables** with ternary domains (`Neg`, `Zero`, `Pos`)
+2. **Add constraints** — `Imply` (if X = A then Y = B) or `ForbidBoth` (X = A and Y = B can't happen)
+3. **Solve** — the solver uses AC-3 preprocessing, MRV heuristic, forward checking, and conflict-directed backjumping
+4. **Generate GDSII** — each variable assignment becomes a 500nm via on layers 1-3, positioned by value
+
+## Build
+
+```bash
+cargo build
+cargo test    # 24+ tests
+```
+
+## License
+
+MIT OR Apache-2.0
