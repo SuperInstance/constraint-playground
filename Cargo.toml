@@ -1,6 +1,6 @@
 [package]
 name = "constraint-playground"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Constraint Satisfaction Problem playground — solve CSPs and generate GDSII layout"
 license = "MIT OR Apache-2.0"
