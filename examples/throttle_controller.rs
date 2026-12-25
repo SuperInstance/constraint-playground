@@ -13,9 +13,8 @@
 //!   cargo run --example throttle_controller [-- --gdsii output.gds]
 
 use constraint_playground::{
-    CSP, TernaryWeight, solve_csp,
-    generate_patterns, generate_gdsii,
-    write_gdsii_file, format_gdsii_summary, format_assignment,
+    format_assignment, format_gdsii_summary, generate_gdsii, generate_patterns, solve_csp,
+    write_gdsii_file, TernaryWeight, CSP,
 };
 
 fn main() {
@@ -31,23 +30,34 @@ fn main() {
 
     let mut csp = CSP::new();
 
-    csp.add_variable("throttle_position", vec![
-        TernaryWeight::Neg, TernaryWeight::Zero, TernaryWeight::Pos,
-    ]);
-    csp.add_variable("engine_rpm", vec![
-        TernaryWeight::Neg, TernaryWeight::Zero, TernaryWeight::Pos,
-    ]);
-    csp.add_variable("rudder_angle", vec![
-        TernaryWeight::Neg, TernaryWeight::Zero, TernaryWeight::Pos,
-    ]);
+    csp.add_variable(
+        "throttle_position",
+        vec![TernaryWeight::Neg, TernaryWeight::Zero, TernaryWeight::Pos],
+    );
+    csp.add_variable(
+        "engine_rpm",
+        vec![TernaryWeight::Neg, TernaryWeight::Zero, TernaryWeight::Pos],
+    );
+    csp.add_variable(
+        "rudder_angle",
+        vec![TernaryWeight::Neg, TernaryWeight::Zero, TernaryWeight::Pos],
+    );
 
     // Idle throttle → low RPM
-    csp.add_imply("throttle_position", TernaryWeight::Neg,
-                  "engine_rpm", TernaryWeight::Neg);
+    csp.add_imply(
+        "throttle_position",
+        TernaryWeight::Neg,
+        "engine_rpm",
+        TernaryWeight::Neg,
+    );
 
     // Full throttle can't have low RPM
-    csp.add_forbid_both("throttle_position", TernaryWeight::Pos,
-                        "engine_rpm", TernaryWeight::Neg);
+    csp.add_forbid_both(
+        "throttle_position",
+        TernaryWeight::Pos,
+        "engine_rpm",
+        TernaryWeight::Neg,
+    );
 
     println!("Variables:");
     println!("  throttle_position ∈ {{Neg (idle), Zero (half), Pos (full)}}");

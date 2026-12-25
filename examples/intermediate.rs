@@ -12,7 +12,7 @@
 //! Usage:
 //!   cargo run --example intermediate
 
-use constraint_playground::{CSP, TernaryWeight, solve_csp, format_assignment};
+use constraint_playground::{format_assignment, solve_csp, TernaryWeight, CSP};
 
 fn main() {
     println!("=== Intermediate CSP ===");
@@ -23,15 +23,18 @@ fn main() {
     println!("  y = Zero ⟹ z = Zero\n");
 
     let mut csp = CSP::new();
-    csp.add_variable("x", vec![
-        TernaryWeight::Neg, TernaryWeight::Zero, TernaryWeight::Pos,
-    ]);
-    csp.add_variable("y", vec![
-        TernaryWeight::Neg, TernaryWeight::Zero, TernaryWeight::Pos,
-    ]);
-    csp.add_variable("z", vec![
-        TernaryWeight::Neg, TernaryWeight::Zero, TernaryWeight::Pos,
-    ]);
+    csp.add_variable(
+        "x",
+        vec![TernaryWeight::Neg, TernaryWeight::Zero, TernaryWeight::Pos],
+    );
+    csp.add_variable(
+        "y",
+        vec![TernaryWeight::Neg, TernaryWeight::Zero, TernaryWeight::Pos],
+    );
+    csp.add_variable(
+        "z",
+        vec![TernaryWeight::Neg, TernaryWeight::Zero, TernaryWeight::Pos],
+    );
 
     csp.add_imply("x", TernaryWeight::Neg, "y", TernaryWeight::Pos);
     csp.add_forbid_both("x", TernaryWeight::Pos, "z", TernaryWeight::Neg);

@@ -17,9 +17,7 @@
 //! ```
 
 pub use guard2mask::{
-    CSP, CSPConstraint, TernaryWeight,
-    Assignment, GDSIIOutput, ViaPattern,
-    solve_csp, format_assignment,
-    generate_patterns, generate_gdsii, write_gdsii_file,
-    generate_gdsii_file, format_gdsii_summary,
+    format_assignment, format_gdsii_summary, generate_gdsii, generate_gdsii_file,
+    generate_patterns, solve_csp, write_gdsii_file, Assignment, CSPConstraint, GDSIIOutput,
+    TernaryWeight, ViaPattern, CSP,
 };
