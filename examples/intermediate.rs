@@ -6,8 +6,7 @@
 //!   - ForbidBoth(x = Pos, z = Neg)
 //!   - y = Zero ⟹ z = Zero
 //!
-//! Expected solution example: x = Neg, y = Pos, z = Neg
-//! (or any where x=Neg, y=Pos, and z ≠ Neg when x=Pos)
+//! One solution is x = Neg, y = Pos, z = Neg. There are others.
 //!
 //! Usage:
 //!   cargo run --example intermediate

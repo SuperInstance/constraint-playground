@@ -2,6 +2,8 @@
 
 > Constraints → silicon in 5 minutes. Clone, edit, compile.
 
+The "silicon" is a sketch: the layout is one square for each variable. It is not a circuit.
+
 A hands-on playground for **Constraint Satisfaction Problems (CSP)** — define variables, set constraints, solve with backtracking search, and generate **GDSII layout** from the result.
 
 Powered by the [guard2mask](https://github.com/SuperInstance/guard2mask) CSP solver.
@@ -15,6 +17,16 @@ make solve    # Solves the constraint satisfaction problem
 make gdsii    # Generates GDSII layout from solved assignment
 make view     # (future) Opens the GDSII in a viewer
 ```
+
+## Known problems
+
+The pinned version of guard2mask has these faults:
+
+- The `.gds` file is corrupt. Readers such as gdstk reject it.
+- The solver can report no solution when one exists.
+- Which variable gets which layer can change from run to run.
+
+They are fixed in [guard2mask pull request 1](https://github.com/SuperInstance/guard2mask/pull/1). Once it is merged, run `cargo update -p guard2mask`.
 
 ## Examples
 
@@ -35,7 +47,7 @@ make view     # (future) Opens the GDSII in a viewer
 
 ```bash
 cargo build
-cargo test    # 24+ tests
+cargo test    # one doc test
 ```
 
 ## License

@@ -73,7 +73,9 @@ fn main() {
         Some(assignment) => {
             println!("\n{}", format_assignment(&assignment));
             println!("=== Interpretation ===");
-            for (var, val) in &assignment.values {
+            let mut sorted: Vec<_> = assignment.values.iter().collect();
+            sorted.sort_by_key(|(var, _)| *var);
+            for (var, val) in sorted {
                 let desc = match (var.as_str(), val) {
                     ("throttle_position", TernaryWeight::Neg) => "throttle is idle",
                     ("throttle_position", TernaryWeight::Zero) => "throttle at half (cruise)",
