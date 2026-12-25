@@ -18,16 +18,6 @@ make gdsii    # Generates GDSII layout from solved assignment
 make view     # (future) Opens the GDSII in a viewer
 ```
 
-## Known problems
-
-The pinned version of guard2mask has these faults:
-
-- The `.gds` file is corrupt. Readers such as gdstk reject it.
-- The solver can report no solution when one exists.
-- Which variable gets which layer can change from run to run.
-
-They are fixed in [guard2mask pull request 1](https://github.com/SuperInstance/guard2mask/pull/1). Once it is merged, run `cargo update -p guard2mask`.
-
 ## Examples
 
 | File | Description |
